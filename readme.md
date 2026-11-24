@@ -20,11 +20,10 @@ This repository contains the firmware for the LED display.
 
 The actual flight data is provided by a separate project:
 
-**Flight Tracker (Go backend)**
-
-The Flight Tracker runs on a server, for example a Raspberry Pi, and provides an HTTP API with the current flight information.
-
-The ESP32-S3 periodically requests this information and renders it on the LED matrix.
+In the recommended setup the Flight Tracker runs on a server, for example a Raspberry Pi, and provides an HTTP API with
+the current flight information.
+You can find the needed backend software in [this](https://github.com/Montralis/flight-tracker) repository. I split
+those project apart by choice so one can replace the backend api server with another programm.
 
 Architecture:
 
@@ -56,7 +55,10 @@ Architecture:
 └──────────────────────────┘
 ```
 
-The Flight Tracker repository can be used as the data source. Its API URL must be configured in this project.
+The Flight Tracker repository can be used as the data source. Its API URL must be configured in this project. See the
+`.env.dist` file.
+
+The ESP32-S3 periodically requests this information and renders it on the LED matrix.
 
 ## Development Environment
 
